@@ -66,12 +66,19 @@ sub Image {
 	my $TeX;
 	($image, $ilink) = @{$image} if (ref($image) eq "ARRAY");
 	$ilink = $ilink // '';
-	$image = alias(insertGraph($image)) if (ref($image) eq "WWPlot" || ref($image) eq 'Plots::Plot');
-	$image = alias($image) unless ($image =~ m!^(/|https?:)!i);                                         # see note
+
+	if (ref($image) eq "WWPlot" || ref($image) eq 'Plots::Plot') {
+		$image = alias(insertGraph($image));
+	} elsif ($image !~ m!^(/|https?:)!i) {    # see note
+		$image = alias($image);
+	}
 
 	if ($ilink) {
-		$ilink = alias(insertGraph($ilink)) if (ref($ilink) eq "WWPlot");
-		$ilink = alias($ilink) unless ($ilink =~ m!^(/|https?:)!i);                                     # see note
+		if (ref($ilink) eq "WWPlot") {
+			$ilink = alias(insertGraph($ilink));
+		} elsif ($ilink !~ m!^(/|https?:)!i) {    # see note
+			$ilink = alias($ilink);
+		}
 	} else {
 		$ilink = $image;
 	}
